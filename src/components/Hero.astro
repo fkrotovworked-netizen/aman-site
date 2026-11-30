@@ -1,11 +1,11 @@
 ---
-// Первый экран: ночная уборка, дрон над комбайном — фары режут поле, сзади столб пыли
-// (видео-петля поверх постера). Фирменная линия горизонта проходит по жатке комбайна. Заголовок — снизу слева, рабочая форма — справа.
+// Первый экран: дрон низко летит над золотым полем к холмам, солнце справа
+// (видео-петля поверх постера). Фирменная линия горизонта совпадает с горизонтом кадра. Заголовок — снизу слева, рабочая форма — справа.
 // Один авторский момент: горизонт прочерчивается от солнца, строки заголовка выходят из-под линии.
 import { Picture } from 'astro:assets';
 import QuotePanel from './QuotePanel.astro';
 import Button from './Button.astro';
-import heroImg from '@/assets/hero/hero-night.jpg';
+import heroImg from '@/assets/hero/hero-day.jpg';
 import { t } from '@/i18n/content';
 import { href, type Lang } from '@/i18n/routes';
 import { company } from '@/data/company';
@@ -27,15 +27,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         formats={['avif', 'webp']}
         widths={[640, 960, 1280, 1920, 2560, 3000]}
         sizes="100vw"
-        alt={lang === 'ru' ? 'Ночная уборка: комбайн с фарами идёт по полю, вид сверху' : 'Night harvest: a combine with its lights on, seen from above'}
+        alt={lang === 'ru' ? 'Полёт над золотым пшеничным полем к холмам, солнечный вечер' : 'Flying low over a golden wheat field towards the hills on a sunny evening'}
         loading="eager"
         fetchpriority="high"
         class="hero__img"
       />
-      <!-- Ночная уборка: бесшовная петля 10 с. Запускает скрипт ниже — не при reduced motion и не при экономии трафика -->
+      <!-- Полёт над полем: бесшовная петля 10,5 с (исходник замедлен до 0,65×). Запускает скрипт ниже — не при reduced motion и не при экономии трафика -->
       <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-hero-video>
-        <source src={`${base}/video/hero-night-720.mp4`} type="video/mp4" media="(max-width: 37.5rem)" />
-        <source src={`${base}/video/hero-night-1920.mp4`} type="video/mp4" />
+        <source src={`${base}/video/hero-day-720.mp4`} type="video/mp4" media="(max-width: 37.5rem)" />
+        <source src={`${base}/video/hero-day-1920.mp4`} type="video/mp4" />
       </video>
     </div>
     <div class="hero__shade" aria-hidden="true"></div>
@@ -86,8 +86,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .hero {
     --H: max(40rem, 100svh);
     --R: max(var(--H), 56.25vw); /* высота кадра 16:9 при object-fit: cover */
-    /* горизонт — 40% высоты кадра: там жатка комбайна */
-    --horizon: calc(0.4 * var(--R) - (var(--R) - var(--H)) / 2);
+    /* горизонт (подножие холмов) — 34% высоты кадра */
+    --horizon: calc(0.34 * var(--R) - (var(--R) - var(--H)) / 2);
     position: relative;
     background: var(--ink-950);
     color: var(--on-dark);
@@ -143,14 +143,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     background:
       linear-gradient(180deg, rgb(14 13 10 / 0.55) 0%, rgb(14 13 10 / 0) 22%),
       linear-gradient(0deg, rgb(14 13 10 / 0.72) 0%, rgb(14 13 10 / 0.3) 24%, rgb(14 13 10 / 0) 48%),
-      /* тень под заголовком и текстом слева — комбайн в центре остаётся виден */
+      /* тень под заголовком и текстом слева — поле и солнце справа остаются светлыми */
       radial-gradient(70% 75% at 0% 100%, rgb(14 13 10 / 0.72), rgb(14 13 10 / 0) 70%);
   }
 
   /* — Солнце: свет разгорается на горизонте вместе с линией — */
   .hero__sun {
     position: absolute;
-    left: 50%; /* свет — над комбайном по центру кадра */
+    left: 80%; /* солнце в кадре — справа вверху */
     top: var(--horizon);
     z-index: -1;
     width: min(78rem, 150vw);
@@ -163,7 +163,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     animation: hero-sun 3200ms var(--ease-out) 150ms both;
     /* закат от прокрутки: --sun-k 0…1 пишет скрипт в Base */
     translate: 0 calc(var(--sun-k, 0) * 26%);
-    /* тёплый свет подогревает фары комбайна */
+    /* в кадре своё солнце — наше свечение только подогревает его */
     opacity: calc(0.55 - var(--sun-k, 0) * 0.4);
   }
   @keyframes hero-sun {
@@ -201,8 +201,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     position: absolute;
     right: var(--gutter);
     top: 0.7rem;
-    color: var(--paper-200);
-    text-shadow: 0 1px 8px rgb(14 13 10 / 0.6);
+    color: var(--paper-50);
+    /* подпись лежит на светлом поле у солнца — плотная тень, чтобы читалась */
+    text-shadow: 0 1px 2px rgb(14 13 10 / 0.75), 0 0 14px rgb(14 13 10 / 0.85);
     font-size: 0.6875rem;
     animation: hero-fade 900ms var(--ease-out) 1300ms both;
   }
@@ -329,14 +330,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   @media (max-width: 37.5rem) {
     .hero {
       --R: max(var(--H), 100vw);
-      /* кадр поднят на 14% (ниже), жатка с 0.4 уходит на 0.4 × 1.14 − 0.14 ≈ 0.316 высоты */
-      --horizon: calc(0.316 * var(--H));
-    }
-    /* комбайн — над заголовком, а не под ним: кадр выше на 14% */
-    .hero__media :global(img),
-    .hero__video {
-      top: -14%;
-      height: 114% !important;
     }
   }
   @media (max-width: 47.99rem) {
