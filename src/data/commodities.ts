@@ -1,7 +1,7 @@
 // Культуры — по брифу заказчика (source/brief-aman-2026-11.md, раздел «Продукция»).
 // Группы и порядок — как в брифе (нут заказчик относит к зерновым).
 // Характеристики (влажность, протеин, сорность) не выдумываем: «по запросу».
-// Фото — иллюстрации (сток), а не партии компании. Для овса, рапса и дополнительных направлений фото пока нет.
+// Фото — иллюстрации (сток), а не партии компании. Рапс — спелые стручки (кадра семян на стоках нет).
 import type { ImageMetadata } from 'astro';
 import wheat from '@/assets/graded/crop-wheat.jpg';
 import barley from '@/assets/graded/crop-barley.jpg';
@@ -10,6 +10,10 @@ import corn from '@/assets/graded/crop-corn.jpg';
 import chickpea from '@/assets/graded/crop-chickpea.jpg';
 import sunflower from '@/assets/graded/crop-sunflower.jpg';
 import flax from '@/assets/graded/crop-flax.jpg';
+import oats from '@/assets/graded/crop-oats.jpg';
+import rapeseed from '@/assets/graded/crop-rapeseed.jpg';
+import feedmix from '@/assets/graded/crop-feedmix.jpg';
+import processed from '@/assets/graded/crop-processed.jpg';
 
 export type Group = 'grain' | 'oil' | 'extra';
 
@@ -70,6 +74,8 @@ export const commodities: Commodity[] = [
     id: 'oats',
     group: 'grain',
     name: { ru: 'Овёс', en: 'Oats' },
+    photo: oats,
+    photoAlt: { ru: 'Зерно овса', en: 'Oat grain' },
   },
   {
     id: 'sunflower',
@@ -82,6 +88,8 @@ export const commodities: Commodity[] = [
     id: 'rapeseed',
     group: 'oil',
     name: { ru: 'Рапс', en: 'Rapeseed' },
+    photo: rapeseed,
+    photoAlt: { ru: 'Спелые стручки рапса перед уборкой', en: 'Ripe rapeseed pods before harvest' },
   },
   {
     id: 'flax',
@@ -94,11 +102,15 @@ export const commodities: Commodity[] = [
     id: 'feed-mix',
     group: 'extra',
     name: { ru: 'Кормовые зерновые смеси', en: 'Feed grain mixes' },
+    photo: feedmix,
+    photoAlt: { ru: 'Смесь зерна и семян', en: 'Mixed grains and seeds' },
   },
   {
     id: 'processed',
     group: 'extra',
     name: { ru: 'Продукты переработки', en: 'Processed products' },
     note: { ru: 'сельскохозяйственных культур — по согласованию', en: 'from agricultural crops, by agreement' },
+    photo: processed,
+    photoAlt: { ru: 'Гранулы кормового продукта в ладонях', en: 'Feed pellets in cupped hands' },
   },
 ];
