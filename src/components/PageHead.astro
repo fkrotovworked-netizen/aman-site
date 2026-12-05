@@ -159,6 +159,9 @@ const hasActions = Astro.slots.has('default');
     color: var(--paper-50);
     max-width: 14ch;
     text-wrap: balance;
+    /* «конфиденциальности» на 360px длиннее строки — переносим по слогам */
+    hyphens: auto;
+    overflow-wrap: break-word;
   }
   .ph__line {
     position: relative;

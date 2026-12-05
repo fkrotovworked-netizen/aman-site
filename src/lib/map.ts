@@ -10,8 +10,8 @@ import type { Feature, Geometry } from 'geojson';
 /** Направления по порядку брифа. 'ru' — внутренний рынок, остальные — экспорт. */
 export const REGIONS = ['ru', 'kz', 'uz', 'tj', 'af', 'ir', 'cn'] as const;
 export type Region = (typeof REGIONS)[number];
-/** Иран — перспективное направление, Китай — развиваемое: на карте тише и пунктиром. */
-export const PROSPECT: Region[] = ['ir', 'cn'];
+/** Экспорт сейчас — Казахстан и Узбекистан (ответ заказчика 03.12.2026). Остальные развиваем: на карте тише и пунктиром. */
+export const PROSPECT: Region[] = ['tj', 'af', 'ir', 'cn'];
 
 const ISO: Record<Region, string> = { ru: '643', kz: '398', uz: '860', tj: '762', af: '004', ir: '364', cn: '156' };
 const byIso = Object.fromEntries(Object.entries(ISO).map(([r, id]) => [id, r])) as Record<string, Region>;

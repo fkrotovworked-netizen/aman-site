@@ -41,11 +41,11 @@ const ru = {
   },
   reply: 'Рассчитаем стоимость, условия поставки и логистику',
   footer: {
-    tagline: 'Закупка, оптовая продажа и экспорт зерновых и масличных культур. Россия, Казахстан, Узбекистан, Таджикистан, Афганистан.',
+    tagline: 'Закупка, оптовая продажа и экспорт зерновых и масличных культур. Россия, Казахстан, Узбекистан.',
     sitemap: 'Разделы',
     contacts: 'Связь',
     rights: 'Все права защищены',
-    credits: 'Фото на сайте — иллюстрации (Unsplash)',
+    credits: 'Фото на сайте — иллюстрации (Unsplash, Pexels, Pixabay); рыжик — Robert Flogaus-Faust, CC BY 4.0',
   },
 
   quote: {
@@ -72,7 +72,7 @@ const ru = {
   home: {
     title: 'Оренбург АгроАльянс — закупка, продажа и экспорт зерновых и масличных культур',
     description:
-      'Торгово-экспортная компания из Оренбурга. Закупаем зерновые и масличные культуры у сельхозпроизводителей, продаём оптом по России и экспортируем в Казахстан, Узбекистан, Таджикистан и Афганистан.',
+      'Торгово-экспортная компания из Оренбурга. Закупаем зерновые и масличные культуры у сельхозпроизводителей, продаём оптом по России и экспортируем в Казахстан и Узбекистан.',
     heroTitle: ['От поля —', 'до мировых', 'аграрных рынков'],
     heroText:
       '«Оренбург АгроАльянс» — торгово-экспортная компания. Закупаем зерновые и масличные культуры у сельхозпроизводителей, продаём оптом и организуем поставки до конечного покупателя.',
@@ -89,7 +89,7 @@ const ru = {
       { k: 'Качество', v: 'Проверка качественных показателей и оформление документов' },
       { k: 'Экспорт', v: 'Международные контракты, транспортные и сопроводительные документы' },
       { k: 'Условия', v: 'Разные объёмы, базисы поставки и условия оплаты' },
-      { k: 'География', v: 'Россия, Казахстан, Узбекистан, Таджикистан, Афганистан' },
+      { k: 'География', v: 'Россия, Казахстан, Узбекистан' },
     ],
 
     cropsTitle: 'Зерновые и масличные культуры',
@@ -97,7 +97,7 @@ const ru = {
 
     marketsTitle: 'Из Оренбурга — по России и на экспорт',
     marketsText:
-      'Работаем с регионами России и экспортируем в Казахстан, Узбекистан, Таджикистан и Афганистан. Иран и Китай — следующие направления.',
+      'Работаем с регионами России и экспортируем в Казахстан и Узбекистан. Таджикистан, Афганистан, Иран и Китай — следующие направления.',
 
     logisticsTitle: 'Организуем перевозки — по дороге и по рельсам',
     logisticsText:
@@ -123,7 +123,7 @@ const ru = {
   commodities: {
     title: 'Продукция — зерновые и масличные культуры',
     description:
-      'Пшеница продовольственная 3–5 класса и фуражная, ячмень продовольственный, фуражный и пивоваренный, кукуруза, нут, рожь, овёс, подсолнечник, рапс, лён масличный, кормовые зерновые смеси. Опт и экспорт.',
+      'Пшеница продовольственная 3–5 класса и фуражная, ячмень продовольственный, фуражный и пивоваренный, кукуруза, нут, рожь, овёс, подсолнечник, рапс, лён масличный, горох, чечевица, сафлор, рыжик, шрот, кормовые зерновые смеси. Опт и экспорт.',
     h1: 'Продукция',
     intro:
       'Зерновые и масличные культуры, кормовые смеси и продукты переработки. Класс, качественные показатели, объём и базис поставки согласуем под каждую партию.',
@@ -161,7 +161,7 @@ const ru = {
       { t: 'Регионы', d: 'Оренбургская область, Республика Башкортостан, Самарская область, Республика Татарстан и другие регионы России.' },
       { t: 'Объёмы', d: 'От отдельных автомобильных партий до крупных железнодорожных поставок.' },
       { t: 'Качество', d: 'Организуем проверку качественных показателей и оформление необходимых документов.' },
-      { t: 'Расчёты', d: 'Прозрачные условия, конкурентоспособные цены и своевременное исполнение обязательств.' },
+      { t: 'Расчёты', d: 'Платим хозяйствам 100% предоплатой. Прозрачные условия и конкурентоспособные цены.' },
     ],
     listTitle: 'Что закупаем',
     cta: 'Продать урожай',
@@ -170,7 +170,7 @@ const ru = {
   sell: {
     title: 'Продаём зерновые и масличные культуры — опт и экспорт',
     description:
-      'Оптовые поставки пшеницы, ячменя, кукурузы, нута, ржи, овса, подсолнечника, рапса и льна по России и на экспорт — в Казахстан, Узбекистан, Таджикистан и Афганистан. Автомобильный и железнодорожный транспорт.',
+      'Оптовые поставки пшеницы, ячменя, кукурузы, нута, ржи, овса, подсолнечника, рапса и льна по России и на экспорт — в Казахстан и Узбекистан. Автомобильный и железнодорожный транспорт.',
     h1: 'Продаём',
     intro: 'Оптовые поставки зерновых и масличных культур по России и на экспорт — от производителя до конечного покупателя.',
     argTitle: 'Партия под ваши объём, качество и сроки',
@@ -181,7 +181,7 @@ const ru = {
     sheetTitle: 'Условия поставки',
     rows: [
       { t: 'Объёмы', d: 'Отдельные автомобильные партии и крупные железнодорожные поставки. Опыт контрактов — от нескольких сотен до нескольких тысяч тонн.' },
-      { t: 'Направления', d: 'Россия, Казахстан, Узбекистан, Таджикистан, Афганистан. Иран и Китай — развиваем.' },
+      { t: 'Направления', d: 'Россия, Казахстан, Узбекистан. Таджикистан, Афганистан, Иран и Китай — развиваем.' },
       { t: 'Качество', d: 'Проверка качественных показателей продукции и оформление необходимых документов.' },
       { t: 'Подход', d: 'Подбираем решение с учётом объёмов, сроков, качества и географии поставок.' },
     ],
@@ -190,9 +190,9 @@ const ru = {
   },
 
   markets: {
-    title: 'Рынки — Россия, Казахстан, Узбекистан, Таджикистан, Афганистан',
+    title: 'Рынки — Россия, Казахстан, Узбекистан',
     description:
-      'География компании «Оренбург АгроАльянс»: регионы России и экспорт в Казахстан, Узбекистан, Таджикистан и Афганистан. Иран — перспективное направление, Китай — развиваемое.',
+      'География компании «Оренбург АгроАльянс»: регионы России и экспорт в Казахстан и Узбекистан. Таджикистан, Афганистан, Иран и Китай — развиваемые направления.',
     h1: 'Рынки',
     intro:
       'Работаем из Оренбурга: экспортируем и организуем логистику автомобильным и железнодорожным транспортом.',
@@ -202,8 +202,8 @@ const ru = {
       { id: 'ru', name: 'Россия', text: 'Оренбургская область, Республика Башкортостан, Самарская область, Республика Татарстан и другие регионы.' },
       { id: 'kz', name: 'Казахстан' },
       { id: 'uz', name: 'Узбекистан' },
-      { id: 'tj', name: 'Таджикистан' },
-      { id: 'af', name: 'Афганистан' },
+      { id: 'tj', name: 'Таджикистан', status: 'развиваемое направление' },
+      { id: 'af', name: 'Афганистан', status: 'развиваемое направление' },
       { id: 'ir', name: 'Иран', status: 'перспективное направление' },
       { id: 'cn', name: 'Китай', status: 'развиваемое направление' },
     ] as Market[],
@@ -271,11 +271,12 @@ const ru = {
   contact: {
     title: 'Контакты — «Оренбург АгроАльянс», Оренбург',
     description:
-      'Телефон, WhatsApp и Viber компании «Оренбург АгроАльянс». Офис: Оренбург, Красная площадь, 3/8. Заявка на покупку или продажу зерновых и масличных культур.',
+      'Телефон и почта компании «Оренбург АгроАльянс». Офис: Оренбург, Красная площадь, 3/8. Заявка на покупку или продажу зерновых и масличных культур.',
     h1: 'Контакты',
     lead: 'Расскажите о поставке: продукция, объём, качество и пункт назначения',
     phoneLabel: 'Телефон',
     messengersLabel: 'Мессенджеры',
+    emailLabel: 'Почта',
     addressLabel: 'Офис',
     form: {
       title: 'Запрос предложения',
@@ -301,10 +302,10 @@ const ru = {
       needConsent: 'Без согласия отправить не получится',
       sentTitle: 'Запрос отправлен',
       sentText: 'Мы свяжемся с вами, рассчитаем стоимость и условия поставки.',
-      errorText: 'Не удалось отправить. Позвоните или напишите в WhatsApp — заявка не потеряется.',
+      errorText: 'Не удалось отправить. Позвоните нам — заявка не потеряется.',
       offlineTitle: 'Онлайн-отправка пока не подключена',
-      offlineText: 'Текст заявки уже собран — отправьте его в WhatsApp одним нажатием или скопируйте.',
-      offlineWa: 'Отправить в WhatsApp',
+      offlineText: 'Текст заявки уже собран — отправьте его письмом или скопируйте.',
+      offlineMail: 'Отправить письмом',
       offlineCopy: 'Скопировать текст',
       copied: 'Скопировано',
       back: 'Изменить заявку',
@@ -363,11 +364,11 @@ const en: Dict = {
   },
   reply: 'We will calculate the price, delivery terms and logistics',
   footer: {
-    tagline: 'Sourcing, wholesale and export of grains and oilseeds. Russia, Kazakhstan, Uzbekistan, Tajikistan, Afghanistan.',
+    tagline: 'Sourcing, wholesale and export of grains and oilseeds. Russia, Kazakhstan, Uzbekistan.',
     sitemap: 'Pages',
     contacts: 'Contact',
     rights: 'All rights reserved',
-    credits: 'Photos are illustrative (Unsplash)',
+    credits: 'Photos are illustrative (Unsplash, Pexels, Pixabay); camelina by Robert Flogaus-Faust, CC BY 4.0',
   },
 
   quote: {
@@ -393,7 +394,7 @@ const en: Dict = {
   home: {
     title: 'Orenburg AgroAlliance — sourcing, wholesale and export of grains and oilseeds',
     description:
-      'A trading and export company from Orenburg, Russia. We buy grains and oilseeds from farmers, sell wholesale across Russia and export to Kazakhstan, Uzbekistan, Tajikistan and Afghanistan.',
+      'A trading and export company from Orenburg, Russia. We buy grains and oilseeds from farmers, sell wholesale across Russia and export to Kazakhstan and Uzbekistan.',
     heroTitle: ['From the field', 'to world', 'agricultural markets'],
     heroText:
       'Orenburg AgroAlliance is a trading and export company. We buy grains and oilseeds directly from farmers, sell wholesale and organise delivery all the way to the end buyer.',
@@ -409,14 +410,14 @@ const en: Dict = {
       { k: 'Quality', v: 'Quality testing and the required documentation' },
       { k: 'Export', v: 'International contracts, transport and shipping documents' },
       { k: 'Terms', v: 'Various volumes, delivery bases and payment terms' },
-      { k: 'Geography', v: 'Russia, Kazakhstan, Uzbekistan, Tajikistan, Afghanistan' },
+      { k: 'Geography', v: 'Russia, Kazakhstan, Uzbekistan' },
     ],
 
     cropsTitle: 'Grains and oilseeds',
     cropsText: 'Lots built to the buyer’s needs. Grade, quality parameters and volume on request.',
 
     marketsTitle: 'From Orenburg — across Russia and for export',
-    marketsText: 'We work with regions of Russia and export to Kazakhstan, Uzbekistan, Tajikistan and Afghanistan. Iran and China are our next markets.',
+    marketsText: 'We work with regions of Russia and export to Kazakhstan and Uzbekistan. Tajikistan, Afghanistan, Iran and China are our next markets.',
 
     logisticsTitle: 'We organise transport — by road and by rail',
     logisticsText:
@@ -442,7 +443,7 @@ const en: Dict = {
   commodities: {
     title: 'Commodities — grains and oilseeds',
     description:
-      'Milling wheat grades 3–5 and feed wheat, food, feed and malting barley, corn, chickpeas, rye, oats, sunflower seeds, rapeseed, oilseed flax, feed grain mixes. Wholesale and export.',
+      'Milling wheat grades 3–5 and feed wheat, food, feed and malting barley, corn, chickpeas, rye, oats, sunflower seeds, rapeseed, oilseed flax, peas, lentils, safflower, camelina, oilseed meal, feed grain mixes. Wholesale and export.',
     h1: 'Commodities',
     intro:
       'Grains and oilseeds, feed mixes and processed products. Grade, quality parameters, volume and delivery basis are agreed for each lot.',
@@ -479,7 +480,7 @@ const en: Dict = {
       { t: 'Regions', d: 'Orenburg region, Republic of Bashkortostan, Samara region, Republic of Tatarstan and other regions of Russia.' },
       { t: 'Volumes', d: 'From single truckloads to large rail shipments.' },
       { t: 'Quality', d: 'We arrange quality testing and the required documentation.' },
-      { t: 'Payment', d: 'Transparent terms, competitive prices and timely performance of obligations.' },
+      { t: 'Payment', d: 'We pay farmers 100% in advance. Transparent terms and competitive prices.' },
     ],
     listTitle: 'What we buy',
     cta: 'Sell your harvest',
@@ -488,7 +489,7 @@ const en: Dict = {
   sell: {
     title: 'We sell grains and oilseeds — wholesale and export',
     description:
-      'Wholesale supply of wheat, barley, corn, chickpeas, rye, oats, sunflower seeds, rapeseed and flax across Russia and for export to Kazakhstan, Uzbekistan, Tajikistan and Afghanistan. Road and rail transport.',
+      'Wholesale supply of wheat, barley, corn, chickpeas, rye, oats, sunflower seeds, rapeseed and flax across Russia and for export to Kazakhstan and Uzbekistan. Road and rail transport.',
     h1: 'We sell',
     intro: 'Wholesale supply of grains and oilseeds across Russia and for export — from the producer to the end buyer.',
     argTitle: 'A lot built to your volume, quality and timing',
@@ -499,7 +500,7 @@ const en: Dict = {
     sheetTitle: 'Supply terms',
     rows: [
       { t: 'Volumes', d: 'Single truckloads and large rail shipments. Contract experience from several hundred to several thousand tonnes.' },
-      { t: 'Destinations', d: 'Russia, Kazakhstan, Uzbekistan, Tajikistan, Afghanistan. Iran and China are being developed.' },
+      { t: 'Destinations', d: 'Russia, Kazakhstan, Uzbekistan. Tajikistan, Afghanistan, Iran and China are being developed.' },
       { t: 'Quality', d: 'Quality testing and the required documentation.' },
       { t: 'Approach', d: 'Solutions tailored to volume, timing, quality and destination.' },
     ],
@@ -508,9 +509,9 @@ const en: Dict = {
   },
 
   markets: {
-    title: 'Markets — Russia, Kazakhstan, Uzbekistan, Tajikistan, Afghanistan',
+    title: 'Markets — Russia, Kazakhstan, Uzbekistan',
     description:
-      'Where Orenburg AgroAlliance works: regions of Russia and export to Kazakhstan, Uzbekistan, Tajikistan and Afghanistan. Iran is a prospective market, China is being developed.',
+      'Where Orenburg AgroAlliance works: regions of Russia and export to Kazakhstan and Uzbekistan. Tajikistan, Afghanistan, Iran and China are being developed.',
     h1: 'Markets',
     intro: 'We work from Orenburg, Russia: we export and organise logistics by road and rail.',
     hub: 'Orenburg — company office',
@@ -519,8 +520,8 @@ const en: Dict = {
       { id: 'ru', name: 'Russia', text: 'Orenburg region, Republic of Bashkortostan, Samara region, Republic of Tatarstan and other regions.' },
       { id: 'kz', name: 'Kazakhstan' },
       { id: 'uz', name: 'Uzbekistan' },
-      { id: 'tj', name: 'Tajikistan' },
-      { id: 'af', name: 'Afghanistan' },
+      { id: 'tj', name: 'Tajikistan', status: 'market in development' },
+      { id: 'af', name: 'Afghanistan', status: 'market in development' },
       { id: 'ir', name: 'Iran', status: 'prospective market' },
       { id: 'cn', name: 'China', status: 'market in development' },
     ],
@@ -587,11 +588,12 @@ const en: Dict = {
   contact: {
     title: 'Contact — Orenburg AgroAlliance, Orenburg',
     description:
-      'Phone, WhatsApp and Viber for Orenburg AgroAlliance. Office: 3/8 Krasnaya Ploshchad, Orenburg, Russia. Request to buy or sell grains and oilseeds.',
+      'Phone and email for Orenburg AgroAlliance. Office: 3/8 Krasnaya Ploshchad, Orenburg, Russia. Request to buy or sell grains and oilseeds.',
     h1: 'Contact',
     lead: 'Tell us about the supply: commodity, volume, quality and destination',
     phoneLabel: 'Phone',
     messengersLabel: 'Messengers',
+    emailLabel: 'Email',
     addressLabel: 'Office',
     form: {
       title: 'Request an offer',
@@ -617,10 +619,10 @@ const en: Dict = {
       needConsent: 'Consent is required to send',
       sentTitle: 'Request sent',
       sentText: 'We will contact you with the price and delivery terms.',
-      errorText: "Couldn't send. Please call or message us on WhatsApp — your request won't be lost.",
+      errorText: "Couldn't send. Please call us — your request won't be lost.",
       offlineTitle: 'Online sending is not connected yet',
-      offlineText: 'Your request is ready — send it to WhatsApp in one tap or copy it.',
-      offlineWa: 'Send via WhatsApp',
+      offlineText: 'Your request is ready — send it by email or copy it.',
+      offlineMail: 'Send by email',
       offlineCopy: 'Copy text',
       copied: 'Copied',
       back: 'Edit request',

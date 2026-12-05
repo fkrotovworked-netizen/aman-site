@@ -86,7 +86,7 @@ const [first, ...more] = p.text;
     </div>
   </section>
 
-  <!-- Офис: знак мельницы над горизонтом, адрес и координаты -->
+  <!-- Офис: знак на линии горизонта, адрес и координаты -->
   <section class="section office2 sunlit" aria-labelledby="office-title" style="--sun-x: 22%; --sun-y: 55%">
     <div class="wrap office2__grid">
       <div class="office2__mark" aria-hidden="true">
@@ -246,8 +246,10 @@ const [first, ...more] = p.text;
     color: var(--gold-300);
   }
   .office2__mark :global(.office2__svg) {
-    width: min(15rem, 56vw);
+    width: min(13rem, 48vw);
     height: auto;
+    /* низ знака (y=44 из 48) стоит на линии */
+    margin-bottom: calc(min(13rem, 48vw) * -0.0833);
     filter: drop-shadow(0 0 18px rgb(232 168 82 / 0.35));
   }
   .office2__ground {

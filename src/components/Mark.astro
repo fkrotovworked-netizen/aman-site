@@ -1,14 +1,13 @@
 ---
-// Знак: мельница со старого логотипа, перерисованная в один штрих над линией горизонта.
-// Четыре крыла крестом, башня-трапеция, горизонт — общий мотив сайта.
+// Знак «А с зерном» (выбран заказчиком 05.12.2026): буква «А» — первая в «АгроАльянс» и вершина,
+// в её просвете — зерно. Сплошная заливка, низ знака (y=44 из 48) — линия, на которую он встаёт.
+// Исходник и другие варианты — source/logo-2026-12/.
 interface Props {
   size?: number;
   class?: string;
   title?: string;
-  /** крылья крутятся от прокрутки (скрипт в Base) — только шапка и подвал */
-  spin?: boolean;
 }
-const { size = 36, class: cls, title, spin = false } = Astro.props;
+const { size = 36, class: cls, title } = Astro.props;
 ---
 
 <svg
@@ -16,28 +15,11 @@ const { size = 36, class: cls, title, spin = false } = Astro.props;
   width={size}
   height={size}
   viewBox="0 0 48 48"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.6"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+  fill="currentColor"
   role={title ? 'img' : undefined}
   aria-hidden={title ? undefined : 'true'}
-  data-mill={spin ? '' : undefined}
 >
   {title && <title>{title}</title>}
-  <!-- крылья -->
-  <g class="mark__blades">
-    <path d="M24 18 L11.5 5.5 L8.6 8.4 L21.1 20.9" />
-    <path d="M24 18 L36.5 5.5 L39.4 8.4 L26.9 20.9" />
-    <path d="M24 18 L13 29" />
-    <path d="M24 18 L35 29" />
-    <path d="M12.6 8.9 L15.4 6.1 M15.6 11.9 L18.4 9.1 M35.4 8.9 L32.6 6.1 M32.4 11.9 L29.6 9.1" stroke-width="1.1" />
-  </g>
-  <!-- башня -->
-  <path d="M19.5 39 L21.2 22.4 Q24 20.8 26.8 22.4 L28.5 39" />
-  <circle cx="24" cy="18" r="1.9" fill="currentColor" stroke="none" />
-  <path d="M22.6 39 V34.2 Q24 32.8 25.4 34.2 V39" stroke-width="1.2" />
-  <!-- горизонт -->
-  <path d="M4 39 H44" />
+  <path d="M24 3L45 44H36.2L24 19.4L11.8 44H3Z" />
+  <path d="M24 26.5C29.4 32 29.4 38.6 24 44C18.6 38.6 18.6 32 24 26.5Z" />
 </svg>

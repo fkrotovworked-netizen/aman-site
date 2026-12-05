@@ -1,5 +1,5 @@
 ---
-// Подвал: мельница стоит на золотом горизонте, за ней — низкое солнце; над линией — телефон крупно.
+// Подвал: знак стоит на золотом горизонте, за ней — низкое солнце; над линией — телефон крупно.
 // Под горизонтом — бренд, разделы, связь и юридическая строка.
 import Mark from './Mark.astro';
 import { t } from '@/i18n/content';
@@ -18,13 +18,13 @@ const year = new Date().getFullYear();
   <div class="ftr__sun" aria-hidden="true"></div>
   <div class="wrap">
     <div class="ftr__sky">
-      <Mark size={96} class="ftr__mark" spin />
+      <Mark size={96} class="ftr__mark" />
       <div class="ftr__call">
         <a class="ftr__phone" href={company.phoneHref}>{company.phoneDisplay}</a>
         <p class="ftr__reply">{d.reply}</p>
         <div class="ftr__msgs">
-          <a href={company.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
-          <a href={company.viber}>Viber</a>
+          {company.messengers.map((m) => <a href={m.href} target="_blank" rel="noopener">{m.name}</a>)}
+          <a href={`mailto:${company.email}`}>{company.email}</a>
         </div>
       </div>
     </div>
@@ -55,7 +55,10 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="ftr__bottom">
-      <p>© {year} {lang === 'ru' ? company.legalRu : company.legalEn}. {d.footer.rights}.</p>
+      <p>
+        © {year} {lang === 'ru' ? company.legalRu : company.legalEn}. {d.footer.rights}.<br />
+        {lang === 'ru' ? 'ИНН' : 'TIN'} {company.inn} · {lang === 'ru' ? 'ОГРН' : 'OGRN'} {company.ogrn}
+      </p>
       <p><a href={href(lang, 'privacy')}>{d.nav.privacy}</a> · {d.footer.credits}</p>
     </div>
   </div>
@@ -73,7 +76,7 @@ const year = new Date().getFullYear();
     font-size: var(--fs-small);
   }
 
-  /* низкое солнце за мельницей: центр — на линии горизонта */
+  /* низкое солнце за знаком: центр — на линии горизонта */
   .ftr__sun {
     position: absolute;
     z-index: -1;
@@ -101,8 +104,8 @@ const year = new Date().getFullYear();
     height: auto;
     color: var(--gold-300);
     filter: drop-shadow(0 0 14px rgb(232 168 82 / 0.4));
-    /* горизонт знака (y=39 из 48) совпадает с золотой линией подвала */
-    margin-bottom: calc(var(--mw) * -0.1875 - 0.5px);
+    /* низ знака (y=44 из 48) стоит на золотой линии подвала */
+    margin-bottom: calc(var(--mw) * -0.0833 - 0.5px);
   }
   .ftr__call {
     display: grid;
@@ -126,7 +129,8 @@ const year = new Date().getFullYear();
   }
   .ftr__msgs {
     display: flex;
-    gap: var(--s-6);
+    flex-wrap: wrap;
+    column-gap: var(--s-6);
     margin-top: var(--s-2);
   }
   .ftr__msgs a,

@@ -35,12 +35,19 @@ const regions = Object.entries(d.regions).map(([id, name]) => ({ id, name }));
             <dt class="label">{p.phoneLabel}</dt>
             <dd><a class="ct__phone" href={company.phoneHref}>{company.phoneDisplay}</a></dd>
           </div>
+          {
+            company.messengers.length > 0 && (
+              <div>
+                <dt class="label">{p.messengersLabel}</dt>
+                <dd class="ct__msgs">
+                  {company.messengers.map((m) => <a href={m.href} target="_blank" rel="noopener">{m.name}</a>)}
+                </dd>
+              </div>
+            )
+          }
           <div>
-            <dt class="label">{p.messengersLabel}</dt>
-            <dd class="ct__msgs">
-              <a href={company.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
-              <a href={company.viber}>Viber</a>
-            </dd>
+            <dt class="label">{p.emailLabel}</dt>
+            <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
           </div>
           <div>
             <dt class="label">{p.addressLabel}</dt>
@@ -61,14 +68,14 @@ const regions = Object.entries(d.regions).map(([id, name]) => ({ id, name }));
           crops={crops}
           regions={regions}
           endpoint={endpoint}
-          whatsapp={company.whatsapp}
+          mailTo={company.email}
           phoneHref={company.phoneHref}
           phoneDisplay={company.phoneDisplay}
           privacyHref={href(lang, 'privacy')}
           lang={lang}
         />
         <noscript>
-          <p class="ct__nojs">{lang === 'ru' ? 'Форма работает с включённым JavaScript. Позвоните или напишите в WhatsApp:' : 'The form needs JavaScript. Please call or message us on WhatsApp:'} <a href={company.phoneHref}>{company.phoneDisplay}</a></p>
+          <p class="ct__nojs">{lang === 'ru' ? 'Форма работает с включённым JavaScript. Позвоните нам:' : 'The form needs JavaScript. Please call us:'} <a href={company.phoneHref}>{company.phoneDisplay}</a></p>
         </noscript>
       </div>
     </div>

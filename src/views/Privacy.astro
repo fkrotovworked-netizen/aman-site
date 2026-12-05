@@ -23,7 +23,9 @@ const p = d.privacy;
         {privacy[lang].map((para) => <li><p>{para}</p></li>)}
       </ol>
       <p class="legal__contact label">
-        {lang === 'ru' ? company.legalRu : company.legalEn} · {lang === 'ru' ? company.addressRu : company.addressEn} · <a href={company.phoneHref}>{company.phoneDisplay}</a>
+        {lang === 'ru' ? company.legalRu : company.legalEn} · {lang === 'ru' ? 'ИНН' : 'TIN'} {company.inn} · {lang === 'ru' ? 'ОГРН' : 'OGRN'} {company.ogrn}<br />
+        {lang === 'ru' ? company.legalAddressRu : company.legalAddressEn}<br />
+        <a href={company.phoneHref}>{company.phoneDisplay}</a> · <a href={`mailto:${company.email}`}>{company.email}</a>
       </p>
     </div>
   </section>

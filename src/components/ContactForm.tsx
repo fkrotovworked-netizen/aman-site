@@ -1,6 +1,6 @@
 // Форма запроса предложения.
 // Отправка: POST JSON на PUBLIC_FORM_ENDPOINT. Пока адреса нет — честный запасной путь:
-// заявка собирается в текст и уходит в WhatsApp (или копируется). Ложного «отправлено» нет.
+// заявка собирается в текст и уходит письмом (или копируется). Ложного «отправлено» нет.
 // Проверка — по месту, после ухода с поля; при отправке фокус переходит к первой ошибке.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
@@ -15,7 +15,7 @@ interface Props {
   crops: Option[];
   regions: Option[];
   endpoint?: string;
-  whatsapp: string;
+  mailTo: string;
   phoneHref: string;
   phoneDisplay: string;
   privacyHref: string;
@@ -29,7 +29,7 @@ type Errors = Partial<Record<Field | 'contact', string>>;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function ContactForm(props: Props) {
-  const { s, crops, regions, endpoint, whatsapp, phoneHref, phoneDisplay, privacyHref, lang } = props;
+  const { s, crops, regions, endpoint, mailTo, phoneHref, phoneDisplay, privacyHref, lang } = props;
   const reduce = useReducedMotion();
   const formRef = useRef<HTMLFormElement>(null);
   const [v, setV] = useState<Values>({
@@ -128,7 +128,7 @@ export default function ContactForm(props: Props) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      /* буфер недоступен — остаётся WhatsApp и телефон */
+      /* буфер недоступен — остаётся почта и телефон */
     }
   };
 
@@ -227,8 +227,8 @@ export default function ContactForm(props: Props) {
             <p>{s.offlineText}</p>
             <pre className="cf__summary">{summary}</pre>
             <div className="actions">
-              <a data-magnet="" className="btn btn--gold" href={`${whatsapp}?text=${encodeURIComponent(summary)}`} target="_blank" rel="noopener">
-                <span className="btn__label">{s.offlineWa}</span>
+              <a data-magnet="" className="btn btn--gold" href={`mailto:${mailTo}?subject=${encodeURIComponent(s.waIntro)}&body=${encodeURIComponent(summary)}`}>
+                <span className="btn__label">{s.offlineMail}</span>
                 <span className="btn__dot" aria-hidden="true">
                   <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg>
                 </span>

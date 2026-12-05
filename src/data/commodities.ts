@@ -1,5 +1,6 @@
 // Культуры — по брифу заказчика (source/brief-aman-2026-11.md, раздел «Продукция»).
 // Группы и порядок — как в брифе (нут заказчик относит к зерновым).
+// Горох, чечевица, сафлор, рыжик, шрот и твёрдая пшеница — со старого сайта, подтвердил заказчик 03.12.2026.
 // Характеристики (влажность, протеин, сорность) не выдумываем: «по запросу».
 // Фото — иллюстрации (сток), а не партии компании. Рапс — спелые стручки (кадра семян на стоках нет).
 import type { ImageMetadata } from 'astro';
@@ -12,6 +13,11 @@ import sunflower from '@/assets/graded/crop-sunflower.jpg';
 import flax from '@/assets/graded/crop-flax.jpg';
 import oats from '@/assets/graded/crop-oats.jpg';
 import rapeseed from '@/assets/graded/crop-rapeseed.jpg';
+import pea from '@/assets/graded/crop-pea.jpg';
+import lentil from '@/assets/graded/crop-lentil.jpg';
+import safflower from '@/assets/graded/crop-safflower.jpg';
+import camelina from '@/assets/graded/crop-camelina.jpg';
+import meal from '@/assets/graded/crop-meal.jpg';
 import feedmix from '@/assets/graded/crop-feedmix.jpg';
 import processed from '@/assets/graded/crop-processed.jpg';
 
@@ -27,7 +33,7 @@ export interface Commodity {
 }
 
 export const groups: { id: Group; ru: string; en: string }[] = [
-  { id: 'grain', ru: 'Зерновые', en: 'Grains' },
+  { id: 'grain', ru: 'Зерновые и бобовые', en: 'Grains and pulses' },
   { id: 'oil', ru: 'Масличные', en: 'Oilseeds' },
   { id: 'extra', ru: 'Дополнительно', en: 'Also available' },
 ];
@@ -37,7 +43,7 @@ export const commodities: Commodity[] = [
     id: 'wheat',
     group: 'grain',
     name: { ru: 'Пшеница', en: 'Wheat' },
-    note: { ru: 'продовольственная 3, 4 и 5 класса, фуражная', en: 'milling grades 3, 4 and 5; feed' },
+    note: { ru: 'продовольственная 3, 4 и 5 класса, твёрдая, фуражная', en: 'milling grades 3, 4 and 5; durum; feed' },
     photo: wheat,
     photoAlt: { ru: 'Зерно пшеницы крупным планом', en: 'Wheat grain, close-up' },
   },
@@ -62,6 +68,20 @@ export const commodities: Commodity[] = [
     name: { ru: 'Нут', en: 'Chickpeas' },
     photo: chickpea,
     photoAlt: { ru: 'Сухой нут', en: 'Dry chickpeas' },
+  },
+  {
+    id: 'pea',
+    group: 'grain',
+    name: { ru: 'Горох', en: 'Peas' },
+    photo: pea,
+    photoAlt: { ru: 'Сухой горох', en: 'Dry peas' },
+  },
+  {
+    id: 'lentil',
+    group: 'grain',
+    name: { ru: 'Чечевица', en: 'Lentils' },
+    photo: lentil,
+    photoAlt: { ru: 'Зёрна чечевицы', en: 'Lentils, close-up' },
   },
   {
     id: 'rye',
@@ -97,6 +117,27 @@ export const commodities: Commodity[] = [
     name: { ru: 'Лён масличный', en: 'Oilseed flax' },
     photo: flax,
     photoAlt: { ru: 'Семена льна', en: 'Flaxseed' },
+  },
+  {
+    id: 'safflower',
+    group: 'oil',
+    name: { ru: 'Сафлор', en: 'Safflower' },
+    photo: safflower,
+    photoAlt: { ru: 'Цветок сафлора', en: 'Safflower bloom' },
+  },
+  {
+    id: 'camelina',
+    group: 'oil',
+    name: { ru: 'Рыжик', en: 'Camelina' },
+    photo: camelina,
+    photoAlt: { ru: 'Спелые стручки рыжика', en: 'Ripe camelina pods' },
+  },
+  {
+    id: 'meal',
+    group: 'extra',
+    name: { ru: 'Шрот', en: 'Oilseed meal' },
+    photo: meal,
+    photoAlt: { ru: 'Светлая кормовая крупка', en: 'Light feed granules' },
   },
   {
     id: 'feed-mix',

@@ -73,8 +73,8 @@ const d = t(lang);
     <div class="menu__foot">
       <a class="menu__phone" href={company.phoneHref}>{company.phoneDisplay}</a>
       <div class="menu__links">
-        <a href={company.whatsapp} rel="noopener" target="_blank">WhatsApp</a>
-        <a href={company.viber}>Viber</a>
+        {company.messengers.map((m) => <a href={m.href} target="_blank" rel="noopener">{m.name}</a>)}
+        <a href={`mailto:${company.email}`}>{company.email}</a>
         <a href={altPath} hreflang={lang === 'ru' ? 'en' : 'ru'}>{d.langSwitch.otherFull}</a>
       </div>
       <Button href={href(lang, 'contact')} variant="gold">{d.cta.quote}</Button>

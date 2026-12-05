@@ -33,6 +33,9 @@ const orgLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: lang === 'ru' ? company.legalRu : company.legalEn,
+  legalName: company.legalRu,
+  taxID: company.inn,
+  email: company.email,
   alternateName: [company.brandRu, company.brandEn],
   url: new URL(href(lang, 'home'), site).href,
   logo: new URL(asset('favicon.svg'), site).href,
@@ -41,6 +44,7 @@ const orgLd = {
     '@type': 'PostalAddress',
     streetAddress: lang === 'ru' ? company.streetRu : company.streetEn,
     addressLocality: lang === 'ru' ? 'Оренбург' : 'Orenburg',
+    postalCode: company.postalCode,
     addressCountry: 'RU',
   },
   foundingDate: String(company.founded),
@@ -48,6 +52,7 @@ const orgLd = {
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: company.phone,
+    email: company.email,
     contactType: 'sales',
     availableLanguage: ['Russian'],
   },
@@ -154,27 +159,6 @@ const orgLd = {
         });
         suns.forEach((el) => sunIo.observe(el));
         addEventListener('scroll', () => pending || (pending = requestAnimationFrame(update)), { passive: true });
-      }
-
-      // Мельница: крылья в шапке и подвале крутятся от прокрутки и по инерции останавливаются
-      const blades = [...document.querySelectorAll<SVGGElement>('[data-mill] .mark__blades')];
-      if (blades.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        let angle = 0, vel = 0, last = scrollY, raf = 0;
-        const tick = () => {
-          vel *= 0.95;
-          angle = (angle + vel) % 360;
-          blades.forEach((b) => (b.style.transform = `rotate(${angle}deg)`));
-          raf = Math.abs(vel) > 0.02 ? requestAnimationFrame(tick) : 0;
-        };
-        addEventListener(
-          'scroll',
-          () => {
-            vel = Math.max(-18, Math.min(18, vel + (scrollY - last) * 0.06));
-            last = scrollY;
-            if (!raf) raf = requestAnimationFrame(tick);
-          },
-          { passive: true },
-        );
       }
 
       // Магнит: капсула чуть тянется к курсору (только мышь, без reduced motion)

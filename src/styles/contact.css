@@ -40,6 +40,8 @@
 }
 .ct__grid {
   display: grid;
+  /* колонка не шире экрана: иначе её распирает минимальная ширина формы (на 360px — до 390px) */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-12);
 }
 @media (min-width: 64rem) {
@@ -199,13 +201,24 @@
   outline: 2px solid var(--gold-600);
   outline-offset: 2px;
 }
+/* узкий экран: кнопки по своей ширине и компактнее — иначе «Сельхозпроизводитель» тянет обе и переключатель шире панели */
+@media (max-width: 26rem) {
+  .cf__seg {
+    grid-auto-columns: auto;
+  }
+  .cf__seg-opt span {
+    padding-inline: 0.7rem;
+    font-size: 0.875rem;
+  }
+}
 .cf__grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-2) var(--s-6);
 }
 @media (min-width: 36rem) {
   .cf__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 .cf__hint {
