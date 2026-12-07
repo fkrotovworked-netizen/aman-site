@@ -1,5 +1,5 @@
 // Текст политики перенесён со старого сайта atg56.ru без изменений смысла, оператор — новое юрлицо из брифа.
-// Перед запуском его стоит проверить юристу на соответствие 152-ФЗ (см. CONTENT_GAPS.md).
+// Узбекский и казахский — перевод русского текста (основной — русский). Перед запуском его стоит проверить юристу на соответствие 152-ФЗ (см. CONTENT_GAPS.md).
 import type { Lang } from '@/i18n/routes';
 
 export const privacy: Record<Lang, string[]> = {
@@ -18,5 +18,21 @@ export const privacy: Record<Lang, string[]> = {
     'The Website Administration (Orenburg AgroAlliance LLC) takes the protection of the User’s personal data very seriously and never provides the User’s personal information to anyone, except where this is expressly required by an authorised public authority (for example, upon a written court request). All personal information of the User is used to contact them, to perform a transaction concluded between Users of the Website by means of its resources, to analyse Website traffic and to develop proposals for its improvement, and may be disclosed to other third parties only with the User’s permission.',
     'The personal data operator is Orenburg AgroAlliance LLC (TIN 5610259451, OGRN 1265600001732), 3/8 Krasnaya Ploshchad St., Orenburg, Orenburg Region, 460058, Russia. The User may send requests about the processing, correction or deletion of their personal data to zerno06032026@yandex.ru.',
     'The Website Administration (Orenburg AgroAlliance LLC) protects the User’s personal information using generally accepted security methods to prevent its loss, distortion and unauthorised distribution. Security is ensured by network protection software, access control procedures, cryptographic protection of information and adherence to this privacy policy.',
+  ],
+  uz: [
+    'Sayt resurslaridan foydalanishda Tomonlar bir-biriga bergan har qanday maʼlumot maxfiy maʼlumot hisoblanadi.',
+    'Foydalanuvchi Sayt Maʼmuriyatiga («Orenburg AgroAlliance» MChJ) oʻzining shaxsiy maʼlumotlarini toʻplash, qayta ishlash va saqlashga ruxsat beradi.',
+    'Tomonlar Tomonlarning shaxsiy maʼlumotlariga nisbatan maxfiylik rejimini oʻrnatish, oʻzgartirish va tugatish bilan bogʻliq huquqiy munosabatlarni tartibga soluvchi ushbu kelishuvga rioya qilish va maxfiy maʼlumotlarni uchinchi shaxslarga oshkor qilmaslik majburiyatini oladi.',
+    'Sayt Maʼmuriyati («Orenburg AgroAlliance» MChJ) Foydalanuvchining shaxsiy maʼlumotlarini himoya qilishga juda jiddiy yondashadi va vakolatli davlat organi bevosita talab qilgan holatlardan tashqari (masalan, sudning yozma soʻroviga koʻra) Foydalanuvchining shaxsiy maʼlumotlarini hech kimga bermaydi. Foydalanuvchining barcha shaxsiy maʼlumotlari u bilan bogʻlanish, Sayt resurslari yordamida Sayt Foydalanuvchilari oʻrtasida tuzilgan bitimni bajarish, Saytga tashriflarni tahlil qilish, uni takomillashtirish va rivojlantirish boʻyicha takliflar ishlab chiqish uchun foydalaniladi va boshqa uchinchi shaxslarga faqat uning ruxsati bilan oshkor qilinishi mumkin.',
+    'Shaxsiy maʼlumotlar operatori — «Orenburg AgroAlliance» MChJ (INN 5610259451, OGRN 1265600001732), 460058, Rossiya, Orenburg viloyati, Orenburg shahri, Krasnaya Ploshchad koʻchasi, 3/8-bino. Foydalanuvchi shaxsiy maʼlumotlarni qayta ishlash, aniqlashtirish yoki oʻchirish boʻyicha soʻrovlarni zerno06032026@yandex.ru manziliga yuborishi mumkin.',
+    'Sayt Maʼmuriyati («Orenburg AgroAlliance» MChJ) Foydalanuvchining shaxsiy maʼlumotlarini yoʻqolish, buzilish va ruxsatsiz tarqalishdan himoya qilish uchun umumqabul qilingan xavfsizlik usullarini qoʻllaydi. Xavfsizlik tarmoqni himoya qilishning dasturiy vositalari, kirishni tekshirish tartiblari, axborotni kriptografik himoya qilish vositalari va maxfiylik siyosatiga rioya qilish orqali taʼminlanadi.',
+  ],
+  kk: [
+    'Сайт ресурстарын пайдалану кезінде Тараптардың бір-біріне берген кез келген ақпараты құпия ақпарат болып табылады.',
+    'Пайдаланушы Сайт Әкімшілігіне («Оренбург АгроАльянс» ЖШС) өзінің дербес деректерін жинауға, өңдеуге және сақтауға рұқсат береді.',
+    'Тараптар Тараптардың жеке ақпаратына қатысты құпиялылық режимін белгілеуге, өзгертуге және тоқтатуға байланысты құқықтық қатынастарды реттейтін осы келісімді сақтауға және құпия ақпаратты үшінші тұлғаларға жария етпеуге міндеттенеді.',
+    'Сайт Әкімшілігі («Оренбург АгроАльянс» ЖШС) Пайдаланушының дербес деректерін қорғауға аса жауапкершілікпен қарайды және уәкілетті мемлекеттік орган тікелей талап еткен жағдайлардан басқа кезде (мысалы, соттың жазбаша сұрауы бойынша) Пайдаланушының дербес ақпаратын ешкімге бермейді. Пайдаланушының барлық дербес ақпараты онымен байланысу, Сайт ресурстары арқылы Сайт Пайдаланушылары арасында жасалған мәмілені орындау, Сайтқа кіруді талдау, оны жетілдіру және дамыту жөнінде ұсыныстар әзірлеу үшін пайдаланылады және басқа үшінші тұлғаларға тек оның рұқсатымен ашылуы мүмкін.',
+    'Дербес деректер операторы — «Оренбург АгроАльянс» ЖШС (ИНН 5610259451, ОГРН 1265600001732), 460058, Ресей, Орынбор облысы, Орынбор қаласы, Красная Площадь көшесі, 3/8 ғимарат. Пайдаланушы дербес деректерді өңдеу, нақтылау немесе жою туралы сұрауларды zerno06032026@yandex.ru мекенжайына жібере алады.',
+    'Сайт Әкімшілігі («Оренбург АгроАльянс» ЖШС) Пайдаланушының дербес ақпаратын жоғалудан, бұрмаланудан және рұқсатсыз таралудан қорғау үшін жалпы қабылданған қауіпсіздік әдістерін қолданады. Қауіпсіздік желілік қорғаудың бағдарламалық құралдарымен, қолжетімділікті тексеру рәсімдерімен, ақпаратты криптографиялық қорғау құралдарын қолданумен және құпиялылық саясатын сақтаумен қамтамасыз етіледі.',
   ],
 };

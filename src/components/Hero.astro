@@ -27,7 +27,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         formats={['avif', 'webp']}
         widths={[640, 960, 1280, 1920, 2560, 3000]}
         sizes="100vw"
-        alt={lang === 'ru' ? 'Полёт над золотым пшеничным полем к холмам, солнечный вечер' : 'Flying low over a golden wheat field towards the hills on a sunny evening'}
+        alt={d.ui.alt.hero}
         loading="eager"
         fetchpriority="high"
         class="hero__img"

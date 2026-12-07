@@ -16,15 +16,15 @@ const p = d.privacy;
 ---
 
 <Base lang={lang} page="privacy" title={p.title} description={p.description} overlayHeader>
-  <PageHead title={p.h1} lead={lang === 'ru' ? company.legalRu : company.legalEn} />
+  <PageHead title={p.h1} lead={company.legal[lang]} />
   <section class="section paper">
     <div class="wrap">
       <ol class="legal">
         {privacy[lang].map((para) => <li><p>{para}</p></li>)}
       </ol>
       <p class="legal__contact label">
-        {lang === 'ru' ? company.legalRu : company.legalEn} · {lang === 'ru' ? 'ИНН' : 'TIN'} {company.inn} · {lang === 'ru' ? 'ОГРН' : 'OGRN'} {company.ogrn}<br />
-        {lang === 'ru' ? company.legalAddressRu : company.legalAddressEn}<br />
+        {company.legal[lang]} · {d.ui.inn} {company.inn} · {d.ui.ogrn} {company.ogrn}<br />
+        {company.legalAddress[lang]}<br />
         <a href={company.phoneHref}>{company.phoneDisplay}</a> · <a href={`mailto:${company.email}`}>{company.email}</a>
       </p>
     </div>

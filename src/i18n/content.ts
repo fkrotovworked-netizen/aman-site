@@ -1,7 +1,10 @@
 // Все тексты сайта. Факты — из брифа заказчика (source/brief-aman-2026-11.md).
 // Чего нет — нейтральная формулировка и строка в CONTENT_GAPS.md.
-// Новый язык: скопируйте словарь `en`, переведите и добавьте в `dict` (тип Dict проверит, что все ключи на месте).
+// Языки: ru и en — здесь, uz и kk — в content-uz.ts / content-kk.ts.
+// Новый язык: скопируйте словарь `en` в content-<код>.ts, переведите и добавьте в `dict` (тип Dict проверит, что все ключи на месте).
 import type { Lang } from './routes';
+import { uz } from './content-uz';
+import { kk } from './content-kk';
 
 type Market = { id: string; name: string; short?: string; status?: string; text?: string };
 
@@ -26,7 +29,31 @@ const ru = {
   },
   menu: 'Меню',
   close: 'Закрыть',
-  langSwitch: { label: 'Язык', other: 'EN', otherFull: 'English' },
+  langSwitch: { label: 'Язык' },
+  ui: {
+    navAria: 'Основная навигация',
+    coords: 'Координаты',
+    phone: 'Телефон',
+    inn: 'ИНН',
+    ogrn: 'ОГРН',
+    nojs: 'Форма работает с включённым JavaScript. Позвоните нам:',
+    items: (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'позиция' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'позиции' : 'позиций'}`,
+    alt: {
+      hero: 'Полёт над золотым пшеничным полем к холмам, солнечный вечер',
+      steppe: 'Степь под облачным небом',
+      ears: 'Колосья пшеницы',
+      grain: 'Зерно пшеницы крупным планом',
+      silos: 'Зернохранилища на закате',
+      elevator: 'Элеватор у железной дороги',
+      trailer: 'Зерно ссыпают в прицеп',
+      wagonsSteppe: 'Состав вагонов-зерновозов в степи',
+      wagonsField: 'Состав вагонов-зерновозов у пшеничного поля',
+      truck: 'Зерновоз у поля во время уборки',
+      hoppers: 'Вагоны-хопперы на железной дороге',
+      combine: 'Комбайн на уборке, вечер',
+      sacks: 'Мешки с зерном и бобовыми',
+    },
+  },
   cta: {
     quote: 'Запросить цену',
     quoteLong: 'Получить предложение',
@@ -311,6 +338,7 @@ const ru = {
       copied: 'Скопировано',
       back: 'Изменить заявку',
       waIntro: 'Заявка с сайта «Оренбург АгроАльянс»',
+      destLabel: 'Направление',
     },
   },
 
@@ -350,7 +378,31 @@ const en: Dict = {
   },
   menu: 'Menu',
   close: 'Close',
-  langSwitch: { label: 'Language', other: 'RU', otherFull: 'Русский' },
+  langSwitch: { label: 'Language' },
+  ui: {
+    navAria: 'Main navigation',
+    coords: 'Coordinates',
+    phone: 'Phone',
+    inn: 'TIN',
+    ogrn: 'OGRN',
+    nojs: 'The form needs JavaScript. Please call us:',
+    items: (n: number) => `${n} ${n === 1 ? 'item' : 'items'}`,
+    alt: {
+      hero: 'Flying low over a golden wheat field towards the hills on a sunny evening',
+      steppe: 'Steppe under a cloudy sky',
+      ears: 'Wheat ears',
+      grain: 'Wheat grain, close-up',
+      silos: 'Grain silos at sunset',
+      elevator: 'A grain elevator by the railway',
+      trailer: 'Grain pouring into a trailer',
+      wagonsSteppe: 'A train of grain hopper wagons crossing the steppe',
+      wagonsField: 'A train of grain hopper wagons by a wheat field',
+      truck: 'A grain truck by the field during harvest',
+      hoppers: 'Hopper wagons on the railway',
+      combine: 'A combine harvester at work in the evening',
+      sacks: 'Sacks of grain and pulses',
+    },
+  },
   cta: {
     quote: 'Request a quote',
     quoteLong: 'Get an offer',
@@ -628,6 +680,7 @@ const en: Dict = {
       copied: 'Copied',
       back: 'Edit request',
       waIntro: 'Request from the Orenburg AgroAlliance website',
+      destLabel: 'Destination',
     },
   },
 
@@ -644,5 +697,5 @@ const en: Dict = {
   },
 };
 
-export const dict: Record<Lang, Dict> = { ru, en };
+export const dict: Record<Lang, Dict> = { ru, en, uz, kk };
 export const t = (lang: Lang) => dict[lang];

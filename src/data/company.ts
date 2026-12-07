@@ -8,8 +8,12 @@ export interface Messenger {
 }
 
 export const company = {
-  legalRu: 'ООО «Оренбург АгроАльянс»',
-  legalEn: 'Orenburg AgroAlliance LLC',
+  legal: {
+    ru: 'ООО «Оренбург АгроАльянс»',
+    en: 'Orenburg AgroAlliance LLC',
+    uz: '«Orenburg AgroAlliance» MChJ',
+    kk: '«Оренбург АгроАльянс» ЖШС',
+  },
   brandRu: 'Оренбург АгроАльянс',
   brandEn: 'Orenburg AgroAlliance',
   founded: 2026,
@@ -18,19 +22,26 @@ export const company = {
   ogrn: '1265600001732',
   email: 'zerno06032026@yandex.ru',
   postalCode: '460058',
-  legalAddressRu: '460058, Оренбургская область, г. Оренбург, ул. Красная Площадь, зд. 3/8',
-  legalAddressEn: '3/8 Krasnaya Ploshchad St., Orenburg, Orenburg Region, 460058, Russia',
+  legalAddress: {
+    ru: '460058, Оренбургская область, г. Оренбург, ул. Красная Площадь, зд. 3/8',
+    en: '3/8 Krasnaya Ploshchad St., Orenburg, Orenburg Region, 460058, Russia',
+    uz: '460058, Rossiya, Orenburg viloyati, Orenburg shahri, Krasnaya Ploshchad koʻchasi, 3/8-bino',
+    kk: '460058, Ресей, Орынбор облысы, Орынбор қаласы, Красная Площадь көшесі, 3/8 ғимарат',
+  },
   phone: '+7 922 887-06-33',
   phoneDisplay: '+7 (922) 887-06-33',
   phoneHref: 'tel:+79228870633',
   // Мессенджеров на номере пока нет (заказчик, 07.12.2026) — список пуст, ссылки нигде не выводятся, форма уходит письмом.
   // Появятся — добавить сюда: { name: 'WhatsApp', href: 'https://wa.me/79228870633' }, { name: 'Viber', href: 'viber://chat?number=%2B79228870633' }
   messengers: [] as Messenger[],
-  streetRu: 'Красная площадь, 3/8',
-  streetEn: '3/8 Krasnaya Ploshchad',
-  addressRu: 'Оренбург, Красная площадь, 3/8',
-  addressEn: '3/8 Krasnaya Ploshchad, Orenburg, Russia',
-  city: { ru: 'Оренбург', en: 'Orenburg' },
+  street: { ru: 'Красная площадь, 3/8', en: '3/8 Krasnaya Ploshchad', uz: 'Krasnaya Ploshchad, 3/8', kk: 'Красная площадь, 3/8' },
+  address: {
+    ru: 'Оренбург, Красная площадь, 3/8',
+    en: '3/8 Krasnaya Ploshchad, Orenburg, Russia',
+    uz: 'Orenburg, Krasnaya Ploshchad, 3/8, Rossiya',
+    kk: 'Орынбор, Красная площадь, 3/8, Ресей',
+  },
+  city: { ru: 'Оренбург', en: 'Orenburg', uz: 'Orenburg', kk: 'Орынбор' },
   // координаты города (для подписей на горизонте и карте), не точка офиса
   coords: { lat: 51.7682, lon: 55.0969, label: '51.77° N · 55.10° E' },
   mapLink: `https://yandex.ru/maps/?text=${encodeURIComponent('Оренбург, Красная площадь, 3/8')}`,

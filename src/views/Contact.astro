@@ -52,7 +52,7 @@ const regions = Object.entries(d.regions).map(([id, name]) => ({ id, name }));
           <div>
             <dt class="label">{p.addressLabel}</dt>
             <dd>
-              <address>{lang === 'ru' ? company.addressRu : company.addressEn}</address>
+              <address>{company.address[lang]}</address>
               <a class="ct__map" href={company.mapLink} target="_blank" rel="noopener">{d.about.mapLink}</a>
             </dd>
           </div>
@@ -75,7 +75,7 @@ const regions = Object.entries(d.regions).map(([id, name]) => ({ id, name }));
           lang={lang}
         />
         <noscript>
-          <p class="ct__nojs">{lang === 'ru' ? 'Форма работает с включённым JavaScript. Позвоните нам:' : 'The form needs JavaScript. Please call us:'} <a href={company.phoneHref}>{company.phoneDisplay}</a></p>
+          <p class="ct__nojs">{d.ui.nojs} <a href={company.phoneHref}>{company.phoneDisplay}</a></p>
         </noscript>
       </div>
     </div>

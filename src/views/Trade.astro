@@ -23,25 +23,24 @@ interface Props {
 const { lang, side } = Astro.props;
 const d = t(lang);
 const p = d[side];
-const ru = lang === 'ru';
 const contact = `${href(lang, 'contact')}?role=${side === 'buy' ? 'supplier' : 'buyer'}`;
 const [first, second] = p.pair;
 const look =
   side === 'buy'
     ? {
         head: combine,
-        headAlt: ru ? 'Комбайн на уборке, вечер' : 'A combine harvester at work in the evening',
+        headAlt: d.ui.alt.combine,
         headPos: '50% 55%',
         arg: trailer,
-        argAlt: ru ? 'Зерно ссыпают в прицеп' : 'Grain pouring into a trailer',
+        argAlt: d.ui.alt.trailer,
         sun: '20%',
       }
     : {
         head: silos,
-        headAlt: ru ? 'Зернохранилища на закате' : 'Grain silos at sunset',
+        headAlt: d.ui.alt.silos,
         headPos: '50% 50%',
         arg: hopper,
-        argAlt: ru ? 'Вагоны-хопперы на железной дороге' : 'Hopper wagons on the railway',
+        argAlt: d.ui.alt.hoppers,
         sun: '78%',
       };
 ---

@@ -25,18 +25,17 @@ interface Props {
 const { lang } = Astro.props;
 const d = t(lang);
 const p = d.logistics;
-const ru = lang === 'ru';
 const ledger = p.sheet;
 const total = String(p.steps.length).padStart(2, '0');
 
 // кадр к каждому шагу: обращение → предложение → согласование → договор → организация поставки → исполнение
 const frames: { img: ImageMetadata; alt: string; pos?: string }[] = [
-  { img: ears, alt: ru ? 'Колосья пшеницы' : 'Wheat ears', pos: '50% 40%' },
-  { img: wheat, alt: ru ? 'Зерно пшеницы крупным планом' : 'Wheat grain, close-up' },
-  { img: silos, alt: ru ? 'Зернохранилища на закате' : 'Grain silos at sunset' },
-  { img: elevator, alt: ru ? 'Элеватор у железной дороги' : 'A grain elevator by the railway' },
-  { img: trailer, alt: ru ? 'Зерно ссыпают в прицеп' : 'Grain pouring into a trailer' },
-  { img: wagons, alt: ru ? 'Состав вагонов-зерновозов у пшеничного поля' : 'A train of grain hopper wagons by a wheat field', pos: '50% 50%' },
+  { img: ears, alt: d.ui.alt.ears, pos: '50% 40%' },
+  { img: wheat, alt: d.ui.alt.grain },
+  { img: silos, alt: d.ui.alt.silos },
+  { img: elevator, alt: d.ui.alt.elevator },
+  { img: trailer, alt: d.ui.alt.trailer },
+  { img: wagons, alt: d.ui.alt.wagonsField, pos: '50% 50%' },
 ];
 ---
 
@@ -45,7 +44,7 @@ const frames: { img: ImageMetadata; alt: string; pos?: string }[] = [
     title={p.h1}
     lead={p.intro}
     image={steppe}
-    imageAlt={ru ? 'Состав вагонов-зерновозов в степи' : 'A train of grain hopper wagons crossing the steppe'}
+    imageAlt={d.ui.alt.wagonsSteppe}
     imagePosition="50% 60%"
     caption={`${company.city[lang]} · ${company.coords.label}`}
     sunX="85%"
@@ -105,7 +104,7 @@ const frames: { img: ImageMetadata; alt: string; pos?: string }[] = [
     <div class="modes2__grid">
       <article class="side">
         <div class="side__img">
-          <Picture src={truck} formats={['avif', 'webp']} widths={[640, 960, 1440]} sizes="(min-width: 48rem) 50vw, 100vw" alt={ru ? 'Зерновоз у поля во время уборки' : 'A grain truck by the field during harvest'} style="object-position: 30% 50%" />
+          <Picture src={truck} formats={['avif', 'webp']} widths={[640, 960, 1440]} sizes="(min-width: 48rem) 50vw, 100vw" alt={d.ui.alt.truck} style="object-position: 30% 50%" />
         </div>
         <div class="side__body">
           <h3 class="side__title">{p.road.t}</h3>
@@ -114,7 +113,7 @@ const frames: { img: ImageMetadata; alt: string; pos?: string }[] = [
       </article>
       <article class="side">
         <div class="side__img">
-          <Picture src={rail} formats={['avif', 'webp']} widths={[640, 960, 1440]} sizes="(min-width: 48rem) 50vw, 100vw" alt={ru ? 'Вагоны-хопперы на железной дороге' : 'Hopper wagons on the railway'} />
+          <Picture src={rail} formats={['avif', 'webp']} widths={[640, 960, 1440]} sizes="(min-width: 48rem) 50vw, 100vw" alt={d.ui.alt.hoppers} />
         </div>
         <div class="side__body">
           <h3 class="side__title">{p.rail.t}</h3>
@@ -130,7 +129,7 @@ const frames: { img: ImageMetadata; alt: string; pos?: string }[] = [
       <div class="sheet paper">
         <div class="sheet__head">
           <h2 id="sheet-title" class="h2">{p.sheetTitle}</h2>
-          <span class="sheet__mark label">{ru ? company.legalRu : company.legalEn}</span>
+          <span class="sheet__mark label">{company.legal[lang]}</span>
         </div>
         <dl class="ledger">
           {

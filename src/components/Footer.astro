@@ -49,15 +49,15 @@ const year = new Date().getFullYear();
 
       <div class="ftr__col">
         <p class="ftr__h label">{d.contact.addressLabel}</p>
-        <address class="ftr__addr">{lang === 'ru' ? company.addressRu : company.addressEn}</address>
+        <address class="ftr__addr">{company.address[lang]}</address>
         <a class="ftr__map" href={company.mapLink} target="_blank" rel="noopener">{d.about.mapLink}</a>
       </div>
     </div>
 
     <div class="ftr__bottom">
       <p>
-        © {year} {lang === 'ru' ? company.legalRu : company.legalEn}. {d.footer.rights}.<br />
-        {lang === 'ru' ? 'ИНН' : 'TIN'} {company.inn} · {lang === 'ru' ? 'ОГРН' : 'OGRN'} {company.ogrn}
+        © {year} {company.legal[lang]}. {d.footer.rights}.<br />
+        {d.ui.inn} {company.inn} · {d.ui.ogrn} {company.ogrn}
       </p>
       <p><a href={href(lang, 'privacy')}>{d.nav.privacy}</a> · {d.footer.credits}</p>
     </div>

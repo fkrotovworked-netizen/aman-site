@@ -4,7 +4,7 @@ import '@/styles/components.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { t } from '@/i18n/content';
-import { href, asset, type Lang, type PageKey } from '@/i18n/routes';
+import { href, asset, type Lang, type PageKey, langs, langMeta } from '@/i18n/routes';
 import { company } from '@/data/company';
 
 interface Props {
@@ -19,10 +19,10 @@ interface Props {
 
 const { lang, page, title, description, overlayHeader = false, noindex = false } = Astro.props;
 const d = t(lang);
-const other: Lang = lang === 'ru' ? 'en' : 'ru';
 const site = Astro.site!;
 const selfPath = page === '404' ? null : href(lang, page);
-const altPath = page === '404' ? href(other, 'home') : href(other, page);
+// эта же страница на каждом языке (для 404 — главная)
+const altPaths = Object.fromEntries(langs.map((l) => [l, href(l, page === '404' ? 'home' : page)])) as Record<Lang, string>;
 const canonical = selfPath ? new URL(selfPath, site).href : undefined;
 const fullTitle = page === 'home' ? title : `${title} | ${d.brand}`;
 const ogImage = new URL(asset(`og-${lang}.jpg`), site).href;
@@ -32,8 +32,8 @@ const preview = import.meta.env.PUBLIC_PREVIEW === '1';
 const orgLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: lang === 'ru' ? company.legalRu : company.legalEn,
-  legalName: company.legalRu,
+  name: company.legal[lang],
+  legalName: company.legal.ru,
   taxID: company.inn,
   email: company.email,
   alternateName: [company.brandRu, company.brandEn],
@@ -42,8 +42,8 @@ const orgLd = {
   telephone: company.phone,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: lang === 'ru' ? company.streetRu : company.streetEn,
-    addressLocality: lang === 'ru' ? 'Оренбург' : 'Orenburg',
+    streetAddress: company.street[lang],
+    addressLocality: company.city[lang],
     postalCode: company.postalCode,
     addressCountry: 'RU',
   },
@@ -75,8 +75,9 @@ const orgLd = {
     {
       page !== '404' && (
         <>
-          <link rel="alternate" hreflang="ru" href={new URL(href('ru', page as PageKey), site).href} />
-          <link rel="alternate" hreflang="en" href={new URL(href('en', page as PageKey), site).href} />
+          {langs.map((l) => (
+            <link rel="alternate" hreflang={langMeta[l].hreflang} href={new URL(href(l, page as PageKey), site).href} />
+          ))}
           <link rel="alternate" hreflang="x-default" href={new URL(href('ru', page as PageKey), site).href} />
         </>
       )
@@ -118,7 +119,7 @@ const orgLd = {
   </head>
   <body data-page={page}>
     <a class="skip-link" href="#main">{d.skip}</a>
-    <Header lang={lang} page={page} altPath={altPath} overlay={overlayHeader} />
+    <Header lang={lang} page={page} altPaths={altPaths} overlay={overlayHeader} />
     <main id="main">
       <slot />
     </main>

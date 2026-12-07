@@ -2,16 +2,17 @@
 import Logo from './Logo.astro';
 import Button from './Button.astro';
 import { t } from '@/i18n/content';
-import { href, navPages, type Lang, type PageKey } from '@/i18n/routes';
+import { href, navPages, langs, langMeta, type Lang, type PageKey } from '@/i18n/routes';
 import { company } from '@/data/company';
 
 interface Props {
   lang: Lang;
   page: PageKey | '404';
-  altPath: string;
+  /** эта же страница на каждом языке */
+  altPaths: Record<Lang, string>;
   overlay?: boolean;
 }
-const { lang, page, altPath, overlay = false } = Astro.props;
+const { lang, page, altPaths, overlay = false } = Astro.props;
 const d = t(lang);
 ---
 
@@ -19,7 +20,7 @@ const d = t(lang);
   <div class="hdr__bar wrap">
     <Logo lang={lang} class="hdr__logo" />
 
-    <nav class="hdr__nav" aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'}>
+    <nav class="hdr__nav" aria-label={d.ui.navAria}>
       <ul role="list">
         {
           navPages.map((p) => (
@@ -35,10 +36,22 @@ const d = t(lang);
 
     <div class="hdr__tools">
       <a class="hdr__phone" href={company.phoneHref}>{company.phoneDisplay}</a>
-      <a class="hdr__lang" href={altPath} hreflang={lang === 'ru' ? 'en' : 'ru'} lang={lang === 'ru' ? 'en' : 'ru'}>
-        <span class="sr-only">{d.langSwitch.otherFull}</span>
-        <span aria-hidden="true">{d.langSwitch.other}</span>
-      </a>
+      <button class="hdr__lang" type="button" popovertarget="langs" aria-label={`${d.langSwitch.label}: ${langMeta[lang].name}`}>
+        {langMeta[lang].code}
+        <svg viewBox="0 0 10 6" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
+      </button>
+      <ul class="hdr__langlist glass" id="langs" popover role="list" aria-label={d.langSwitch.label}>
+        {
+          langs.map((l) => (
+            <li>
+              <a href={altPaths[l]} hreflang={langMeta[l].hreflang} lang={langMeta[l].hreflang} aria-current={l === lang ? 'true' : undefined}>
+                <span class="hdr__langcode">{langMeta[l].code}</span>
+                {langMeta[l].name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
       <Button href={href(lang, 'contact')} variant="gold" class="hdr__cta">{d.cta.quote}</Button>
       <button class="hdr__burger" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open>
         <span class="sr-only">{d.menu}</span>
@@ -75,7 +88,15 @@ const d = t(lang);
       <div class="menu__links">
         {company.messengers.map((m) => <a href={m.href} target="_blank" rel="noopener">{m.name}</a>)}
         <a href={`mailto:${company.email}`}>{company.email}</a>
-        <a href={altPath} hreflang={lang === 'ru' ? 'en' : 'ru'}>{d.langSwitch.otherFull}</a>
+      </div>
+      <div class="menu__langs" aria-label={d.langSwitch.label} role="group">
+        {
+          langs.map((l) => (
+            <a href={altPaths[l]} hreflang={langMeta[l].hreflang} lang={langMeta[l].hreflang} aria-current={l === lang ? 'true' : undefined}>
+              {langMeta[l].name}
+            </a>
+          ))
+        }
       </div>
       <Button href={href(lang, 'contact')} variant="gold">{d.cta.quote}</Button>
     </div>
@@ -84,6 +105,19 @@ const d = t(lang);
 
 <script>
   const hdr = document.querySelector<HTMLElement>('.hdr');
+
+  // Список языков — popover в верхнем слое: ставим его под кнопкой, правым краем к ней
+  const langBtn = document.querySelector<HTMLButtonElement>('.hdr__lang');
+  const langList = document.querySelector<HTMLElement>('#langs');
+  if (langBtn && langList) {
+    langList.addEventListener('beforetoggle', (e) => {
+      if ((e as ToggleEvent).newState !== 'open') return;
+      const r = langBtn.getBoundingClientRect();
+      langList.style.top = `${r.bottom + 8}px`;
+      langList.style.right = `${Math.max(8, innerWidth - r.right - 12)}px`;
+    });
+    addEventListener('resize', () => langList.matches(':popover-open') && langList.hidePopover());
+  }
   const menu = document.querySelector<HTMLDialogElement>('#menu');
 
   // Шапка: материал появляется, когда под ней поехал контент
@@ -218,10 +252,83 @@ const d = t(lang);
     color: var(--on-dark);
   }
   .hdr__lang {
+    gap: 0.4rem;
+    border: 0;
+    background: none;
+    cursor: pointer;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     padding-inline: var(--s-1);
+  }
+  .hdr__lang svg {
+    opacity: 0.7;
+    transition: transform var(--t-ui) var(--ease-out);
+  }
+  .hdr__lang:has(+ :popover-open) svg {
+    transform: rotate(180deg);
+  }
+  /* список языков: стекло, как панель заявки; появляется из-под кнопки */
+  .hdr__langlist {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    min-width: 12rem;
+    padding: var(--s-2);
+    border: 1px solid var(--rule-dark-strong);
+    border-radius: var(--radius-m);
+    --glass-bg: rgb(20 17 12 / 0.84);
+    color: var(--on-dark);
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+    transform-origin: top right;
+    transition:
+      opacity 160ms ease,
+      transform 200ms var(--ease-out),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+  .hdr__langlist:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .hdr__langlist:popover-open {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+  .hdr__langlist a {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: 2.75rem;
+    padding-inline: var(--s-3);
+    border-radius: var(--radius-s);
+    text-decoration: none;
+    color: var(--on-dark-2);
+    transition: color var(--t-ui) ease, background-color var(--t-ui) ease;
+  }
+  .hdr__langlist a[aria-current] {
+    color: var(--gold-200);
+  }
+  @media (hover: hover) {
+    .hdr__langlist a:hover {
+      color: var(--on-dark);
+      background: rgb(242 236 224 / 0.06);
+    }
+  }
+  .hdr__langcode {
+    min-width: 1.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    color: var(--on-dark-3);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hdr__langlist {
+      transition: none;
+    }
   }
   .hdr :global(.hdr__cta) {
     display: none;
@@ -385,6 +492,21 @@ const d = t(lang);
     font-size: 1.5rem;
     font-feature-settings: 'tnum';
     text-decoration: none;
+  }
+  .menu__langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-6);
+  }
+  .menu__langs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--on-dark-2);
+    text-decoration: none;
+  }
+  .menu__langs a[aria-current] {
+    color: var(--gold-200);
   }
   .menu__links {
     display: flex;

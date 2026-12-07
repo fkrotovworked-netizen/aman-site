@@ -17,8 +17,6 @@ const { lang } = Astro.props;
 const d = t(lang);
 const p = d.commodities;
 const contact = href(lang, 'contact');
-const ru = lang === 'ru';
-const count = (n: number) => (ru ? `${n} ${n === 1 ? 'позиция' : n < 5 ? 'позиции' : 'позиций'}` : `${n} ${n === 1 ? 'item' : 'items'}`);
 ---
 
 <Base lang={lang} page="commodities" title={p.title} description={p.description} overlayHeader>
@@ -26,9 +24,9 @@ const count = (n: number) => (ru ? `${n} ${n === 1 ? 'позиция' : n < 5 ? 
     title={p.h1}
     lead={p.intro}
     image={sacks}
-    imageAlt={ru ? 'Мешки с зерном и бобовыми' : 'Sacks of grain and pulses'}
+    imageAlt={d.ui.alt.sacks}
     imagePosition="50% 45%"
-    caption={count(commodities.length)}
+    caption={d.ui.items(commodities.length)}
     sunX="30%"
   >
     <Button href={contact} variant="gold">{d.cta.quote}</Button>
@@ -42,7 +40,7 @@ const count = (n: number) => (ru ? `${n} ${n === 1 ? 'позиция' : n < 5 ? 
           <section class="cm__group wrap" aria-labelledby={`g-${g.id}`}>
             <div class="cm__ghead">
               <h2 id={`g-${g.id}`} class="cm__gtitle">{g[lang]}</h2>
-              <span class="cm__count mono">{count(items.length)}</span>
+              <span class="cm__count mono">{d.ui.items(items.length)}</span>
             </div>
             <ul class="cm__list" role="list">
               {items.map((c) => (

@@ -4,6 +4,8 @@ const W = 1200, H = 630;
 const items = {
   ru: { t1: 'От поля — до мировых', t2: 'аграрных рынков', brand: 'ОРЕНБУРГ АГРОАЛЬЯНС', sub: 'Закупка, опт и экспорт зерновых и масличных · Оренбург' },
   en: { t1: 'From the field to world', t2: 'agricultural markets', brand: 'ORENBURG AGROALLIANCE', sub: 'Grain and oilseed sourcing, wholesale and export · Orenburg' },
+  uz: { t1: 'Daladan — jahon agrar', t2: 'bozorlarigacha', brand: 'ORENBURG AGROALLIANCE', sub: 'Donli va moyli ekinlar: xarid, ulgurji savdo, eksport · Orenburg' },
+  kk: { t1: 'Егістіктен — әлемдік', t2: 'аграрлық нарықтарға дейін', brand: 'ОРЕНБУРГ АГРОАЛЬЯНС', sub: 'Дәнді және майлы дақылдар: сатып алу, көтерме сауда, экспорт · Орынбор' },
 };
 for (const [lang, s] of Object.entries(items)) {
   const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">

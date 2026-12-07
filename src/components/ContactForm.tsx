@@ -4,6 +4,7 @@
 // Проверка — по месту, после ухода с поля; при отправке фокус переходит к первой ошибке.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import type { Lang } from '@/i18n/routes';
 
 type Strings = Record<string, string>;
 interface Option {
@@ -19,7 +20,7 @@ interface Props {
   phoneHref: string;
   phoneDisplay: string;
   privacyHref: string;
-  lang: 'ru' | 'en';
+  lang: Lang;
 }
 
 type Field = 'role' | 'name' | 'email' | 'phone' | 'crop' | 'message' | 'consent';
@@ -54,7 +55,7 @@ export default function ContactForm(props: Props) {
       ...prev,
       crop: crops.some((c) => c.id === q.get('crop')) ? q.get('crop')! : prev.crop,
       role: q.get('role') === 'supplier' ? 'supplier' : prev.role,
-      message: dest ? `${lang === 'ru' ? 'Направление' : 'Destination'}: ${dest.name}` : prev.message,
+      message: dest ? `${s.destLabel}: ${dest.name}` : prev.message,
     }));
   }, []);
 
