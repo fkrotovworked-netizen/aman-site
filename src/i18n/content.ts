@@ -1,10 +1,11 @@
 // Все тексты сайта. Факты — из брифа заказчика (source/brief-aman-2026-11.md).
 // Чего нет — нейтральная формулировка и строка в CONTENT_GAPS.md.
-// Языки: ru и en — здесь, uz и kk — в content-uz.ts / content-kk.ts.
+// Языки: ru и en — здесь, uz, kk и zh — в content-uz.ts / content-kk.ts / content-zh.ts.
 // Новый язык: скопируйте словарь `en` в content-<код>.ts, переведите и добавьте в `dict` (тип Dict проверит, что все ключи на месте).
 import type { Lang } from './routes';
 import { uz } from './content-uz';
 import { kk } from './content-kk';
+import { zh } from './content-zh';
 
 type Market = { id: string; name: string; short?: string; status?: string; text?: string };
 
@@ -697,5 +698,5 @@ const en: Dict = {
   },
 };
 
-export const dict: Record<Lang, Dict> = { ru, en, uz, kk };
+export const dict: Record<Lang, Dict> = { ru, en, uz, kk, zh };
 export const t = (lang: Lang) => dict[lang];

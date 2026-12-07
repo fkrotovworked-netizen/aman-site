@@ -9,14 +9,14 @@ export default defineConfig({
   base: process.env.BASE || '/',
   trailingSlash: 'always',
   i18n: {
-    locales: ['ru', 'en', 'uz', 'kk'],
+    locales: ['ru', 'en', 'uz', 'kk', 'zh'],
     defaultLocale: 'ru',
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
     react(),
     sitemap({
-      i18n: { defaultLocale: 'ru', locales: { ru: 'ru-RU', en: 'en-US', uz: 'uz-UZ', kk: 'kk-KZ' } },
+      i18n: { defaultLocale: 'ru', locales: { ru: 'ru-RU', en: 'en-US', uz: 'uz-UZ', kk: 'kk-KZ', zh: 'zh-CN' } },
       filter: (page) => !page.includes('/404') && !page.includes('/lab/'),
     }),
   ],

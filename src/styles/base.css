@@ -318,3 +318,25 @@ html.vt .ph__rule {
     navigation: none;
   }
 }
+
+/* Китайский: латиница остаётся в наших шрифтах, иероглифы берутся из системных
+   (PingFang / YaHei / Noto CJK). Без отрицательного трекинга и ложного курсива,
+   строки чуть свободнее — иероглифам тесно в латинском интерлиньяже. */
+:root:lang(zh) {
+  --font-display: 'Source Serif 4 Variable', 'Source Serif 4', 'Songti SC', 'STSong', 'Noto Serif SC', 'Noto Serif CJK SC', 'SimSun', serif;
+  --font-text: 'Golos Text Variable', 'Golos Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, 'PingFang SC', 'Microsoft YaHei', monospace;
+  --lh-display: 1.18;
+  --lh-heading: 1.25;
+  --lh-tight: 1.4;
+  --lh-body: 1.75;
+  --tr-display: 0;
+  --tr-heading: 0;
+  font-synthesis: none;
+}
+:lang(zh) h1,
+:lang(zh) h2,
+:lang(zh) h3,
+:lang(zh) p { letter-spacing: 0; line-break: strict; }
+:lang(zh) em,
+:lang(zh) i { font-style: normal; }

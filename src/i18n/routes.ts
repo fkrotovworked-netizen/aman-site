@@ -1,7 +1,7 @@
 // Языки и адреса страниц. Новый язык: код в `langs`, адреса в `paths`, словарь в content.ts,
 // обёртки в src/pages/<код>/ и локаль в astro.config.mjs. Виды (src/views) не меняются.
-export type Lang = 'ru' | 'en' | 'uz' | 'kk';
-export const langs: Lang[] = ['ru', 'en', 'uz', 'kk'];
+export type Lang = 'ru' | 'en' | 'uz' | 'kk' | 'zh';
+export const langs: Lang[] = ['ru', 'en', 'uz', 'kk', 'zh'];
 
 /** Подпись в переключателе: код на кнопке, самоназвание в списке, код для hreflang. */
 export const langMeta: Record<Lang, { code: string; name: string; hreflang: string }> = {
@@ -9,6 +9,7 @@ export const langMeta: Record<Lang, { code: string; name: string; hreflang: stri
   en: { code: 'EN', name: 'English', hreflang: 'en' },
   uz: { code: 'UZ', name: 'Oʻzbekcha', hreflang: 'uz' },
   kk: { code: 'KZ', name: 'Қазақша', hreflang: 'kk' },
+  zh: { code: 'ZH', name: '中文', hreflang: 'zh-Hans' },
 };
 
 export type PageKey =
@@ -68,6 +69,18 @@ const paths: Record<Lang, Record<PageKey, string>> = {
     about: '/kk/kompaniya-turaly/',
     contact: '/kk/bailanys/',
     privacy: '/kk/qupiyalylyq-sayasaty/',
+  },
+  // китайский — упрощённые иероглифы, адреса пиньинем
+  zh: {
+    home: '/zh/',
+    commodities: '/zh/chanpin/',
+    buy: '/zh/caigou/',
+    sell: '/zh/xiaoshou/',
+    markets: '/zh/shichang/',
+    logistics: '/zh/wuliu/',
+    about: '/zh/guanyu/',
+    contact: '/zh/lianxi/',
+    privacy: '/zh/yinsi/',
   },
 };
 
